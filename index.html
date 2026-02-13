@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 { color: #ff4d6d; font-size: 2rem; padding: 20px; }
+        .gif-container img { width: 200px; border-radius: 15px; }
+        .buttons { margin-top: 30px; position: relative; width: 100%; height: 100px; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            touch-action: manipulation; /* Optimizes for mobile taps */
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; position: relative; z-index: 1; }
+        #noBtn { background-color: #adb5bd; color: white; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div class="gif-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG53eXp6N3B4eXp6N3B4eXp6N3B4eXp6N3B4eXp6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c7kaOznfO6H7P3s6hB/giphy.gif" alt="Cute Cat">
+    </div>
+
+    <h1 id="question">Will you be my Valentine? </h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        let yesSize = 1.2;
+
+        const moveButton = (e) => {
+            // Prevent accidental clicks on mobile
+            if (e) e.preventDefault();
+            
+            // Generate random position within safe screen bounds
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Make the "Yes" button grow every time they try to hit "No"
+            yesSize += 0.2;
+            yesBtn.style.transform = `scale(${yesSize})`;
+        };
+
+        // Triggers for both Desktop and Mobile
+        noBtn.addEventListener('touchstart', moveButton);
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // Success state
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! See you then! ";
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('.gif-container img').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG53eXp6N3B4eXp6N3B4eXp6N3B4eXp6N3B4eXp6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/K7YyYpHTN96dD2rC37/giphy.gif";
+        });
+    </script>
+</body>
+</html>
